@@ -1,0 +1,754 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Oxanium:wght@200..800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body full-width, disable horizontal scroll */
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+    font-family: 'Inter', sans-serif;
+}
+
+.navbar {
+  width: 100%;
+  height: 80px;
+  background: #0a1a2f; /* deep offshore blue */
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-container {
+  width: 85%;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  font-family: "Oxanium", sans-serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+  font-family: 'Oxanium', sans-serif;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 15px;
+  color: #e5eaf0;
+  font-weight: 400;
+  transition: 0.3s;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-links a:hover {
+  border-bottom: 2px solid #19a8ff;
+  color: #ffffff;
+}
+
+.nav-links .cta {
+  padding: 10px 18px;
+  background: #19a8ff;
+  color: #0a1a2f !important;
+  font-weight: 600;
+  border-radius: 6px;
+  border: none;
+}
+
+.nav-links .cta:hover {
+  background: #ffffff;
+}
+
+.hero {
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(to right,rgba(10,26,47,0.85), rgba(10,26,47,0.4)),
+                url('../img/hero.jpg') center/cover no-repeat;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;   /* hero content di kiri */
+    padding-left: 60px;            /* jarak kiri supaya nggak mepet */
+    padding-top: 80px;             /* space untuk navbar fixed */
+}
+
+.hero-content {
+    max-width: 800px; 
+    color: #ffffff;
+    padding-left: 60px;
+    margin-right: auto;
+}
+
+.hero h1 {
+    font-size: 65px;
+    font-family: 'Oxanium', sans-serif;
+    letter-spacing: 1px;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+    .hero {
+        padding-left: 20px;
+    }
+    .hero h1 {
+        font-size: 36px;
+    }
+}
+
+.overview {
+    padding: 100px 0;
+    background: #fff;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.label {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #0e3453;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.overview-title {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 40px;
+    color: #0a1a2f;
+    margin-bottom: 25px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.overview-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    color: #1e2a38;
+    margin-bottom: 40px;
+    max-width: 700px;
+}
+
+.read-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Oxanium', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #0e3453;          /* teks biru */
+    text-decoration: none;   /* hilangkan underline */
+    transition: 0.3s;
+}
+
+.read-more-btn:hover {
+    color: #0e3453;          /* teks berubah warna saat hover */
+}
+
+.arrow-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #0e3453;     /* lingkaran biru */
+    color: #ffffff;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.read-more-btn:hover .arrow-circle {
+    background: #fff; 
+    color: #0e3453;    /* lingkaran berubah gelap saat hover */
+}
+
+.services {
+    padding: 100px 0;
+    background: #f8f8f8;
+    height: auto;
+    position: relative;
+}
+
+.services-title {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 55px;
+    color: #0e3453;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.services-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    color: #1e2a38;
+    max-width: 700px;
+    margin-bottom: 50px;
+}
+
+/* Slider */
+.services-slider-wrapper {
+    position: relative;
+}
+
+.services-slider {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding-bottom: 10px;
+}
+
+/* Hide scrollbar */
+.services-slider::-webkit-scrollbar {
+    display: none;
+}
+
+/* Cards persegi */
+.service-card {
+    flex: 0 0 auto;       /* biar card nggak shrink */
+    width: 300px;          /* lebar card */
+    height: 300px;         /* tinggi = lebar → persegi */
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+   
+
+/* Card text */
+.service-card h3 {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 24px;
+    margin-bottom: 15px;
+    font-weight: 500;
+    color: #0a1a2f;
+}
+
+.service-card p {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: #333;
+}
+
+/* Tombol slider bawah kiri */
+.slider-controls {
+    margin-top: 20px;
+}
+
+.slider-btn {
+    height: 50px;
+    width: 50px;
+    background: #19a8ff;
+    color: #fff;
+    border: none;
+    padding: 12px 16px;
+    cursor: pointer;
+    border-radius: 50%;
+    font-size: 18px;
+    margin-right: 10px;
+    transition: 0.3s;
+}
+
+.slider-btn:hover {
+    background: #0a1a2f;
+}
+
+.see-services {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    font-family: 'Oxanium', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: #0e3453;
+    text-decoration: none;
+
+    display: flex;           /* jadikan flex */
+    align-items: center;     /* vertikal center */
+    gap: 8px;                /* jarak antara teks dan arrow */
+    transition: 0.3s;
+}
+
+.see-services:hover .arrow-circle {
+    background: #fff; 
+    color: #0e3453;    /* lingkaran berubah gelap saat hover */
+}
+
+.sustainability-hero {
+    height: 70vh;
+    background-image: url('../img/sustain.jpg');
+    background-attachment: fixed; /* parallax effect */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.overlay {
+    background: rgba(0,0,0,0.4); /* gelapin biar teks keliatan */
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding-left: 60px; /* text overlay di kiri */
+}
+
+.sustainability-content {
+    display: flex;
+    flex-direction: column; /* stack vertikal: h2 → p → button */
+    align-items: flex-start; /* teks & button di kiri */
+    gap: 15px; /* jarak antar item */
+}
+
+.sustainability-content h2 {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 56px;
+    font-weight: 500;
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.sustainability-content p {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    color: #ffffff;
+    max-width: 500px;
+    margin-bottom: 25px;
+}
+
+.sustainability-content .sustain-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Oxanium', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.sustain-btn:hover{
+    color: #fff;
+}
+
+.sustainability-content .sustain-btn:hover .arrow-circle {
+    transform: translateX(4px);
+}
+
+.sustainability-content .sustain-btn:hover .arrow-circle {
+    transform: translateX(4px);
+}
+
+.projects {
+    padding: 100px 0;
+    background: #f5f5f5;
+}
+
+.projects-title {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 50px;
+    color: #0e3453;
+    margin-bottom: 20px;
+}
+
+.projects-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    color: #1e2a38;
+    max-width: 700px;
+    margin-bottom: 50px;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.project-card {
+    position: relative;
+    display: flex;
+    flex-direction: column; /* portrait: image di atas, text di bawah */
+    background: #fff;
+    border-radius: 0;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.3s;
+    min-height: 600px;
+    width: 350px;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+}
+
+.project-card img {
+    width: 100%;
+    height: 350px; /* portrait, tinggi tetap */
+    object-fit: cover;
+}
+
+.project-info {
+    padding: 20px;
+}
+
+.project-info h3 {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 27px;
+    color: #0a1a2f;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.project-info p {
+    font-family: 'Inter', sans-serif;
+    font-size: 14-16px;
+    color: #333;
+}
+
+.card-arrow {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    font-size: 20px;
+    color: #19a8ff;
+    transition: transform 0.3s, color 0.3s;
+}
+
+.project-card:hover .card-arrow {
+    transform: translateX(4px); /* sedikit geser saat hover */
+    color: #0a1a2f;
+}
+
+.news {
+    padding: 100px 0;
+    background: #f8f8f8;
+}
+
+.news-wrapper {
+    display: flex;
+    gap: 30px;
+    align-items: stretch; /* tinggi kiri-kanan sama */
+    position: relative;
+}
+
+.news-left {
+    flex: 1.4;
+    position: relative; /* supaya overlay bisa absolute */
+}
+
+.news-left img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Overlay gradient + teks */
+.news-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* linear gradient dari kanan gelap ke kiri transparan */
+    background: linear-gradient(to right, rgba(0,0,0,0.9), rgba(0,0,0,0));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* teks di bawah */
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+.overlay-title {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.overlay-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .news-overlay {
+        padding: 20px;
+    }
+    .overlay-title {
+        font-size: 22px;
+    }
+    .overlay-desc {
+        font-size: 14px;
+    }
+}
+
+
+/* Kanan: teks tetap di container */
+.news-right {
+    flex: 1;
+}
+
+.news-right .container {
+    padding-left: 20px; /* optional jarak teks dari image */
+}
+
+.news-right .news-title {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 40px;
+    font-weight: 500;
+    color: #0e3453;
+    margin: 20px 0;
+}
+
+.news-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.news-list li a {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: #19a8ff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.news-list li a:hover {
+    color: #0a1a2f;
+}
+
+.news-date {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #777;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .news-wrapper {
+        flex-direction: column;
+    }
+    .news-right {
+        margin-top: 20px;
+    }
+    .news-left img {
+        width: 100%;
+        height: auto;
+    }
+}
+
+.careers-section {
+    padding: 100px 20px;
+    background: #fff; /* optional, biar beda dengan hero */
+}
+
+.careers-section .container {
+    display: flex;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: center;
+}
+
+.careers-content {
+    flex: 1; /* kiri 50% */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.careers-content h2 {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 45px;
+    font-weight: 500;
+    color: #0e3453;
+    margin: 0;
+}
+
+.careers-content p {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    color: #1e2a38;
+    max-width: 500px;
+}
+
+.arrow-btn {
+    display: inline-block;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(25, 168, 255, 0); /* transparent default */
+    color: #0a1a2f;
+    font-size: 20px;
+    text-align: center;
+    line-height: 50px;
+    text-decoration: none;
+    border: 2px solid #0a1a2f;
+    transition: 0.3s;
+}
+
+.arrow-btn:hover {
+    background: #0a1a2f;
+    color: #fff;
+    border-color: #0a1a2f;
+}
+
+/* Kanan: gambar topography */
+.careers-image {
+    flex: 1; /* kanan 50% */
+}
+
+.careers-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .careers-section .container {
+        flex-direction: column;
+    }
+    .careers-image {
+        margin-top: 20px;
+    }
+}
+
+.footer {
+    background: #0a1a2f;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+}
+
+.footer a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer a:hover {
+    color: #19a8ff;
+}
+
+.footer-top {
+    padding: 80px 20px 40px 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-logo h2 {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.footer-logo p {
+    font-size: 16px;
+    color: #cccccc;
+}
+
+.footer-links h3,
+.footer-services h3,
+.footer-contact h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.footer-links ul,
+.footer-services ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li,
+.footer-services li {
+    margin-bottom: 10px;
+}
+
+.footer-contact p {
+    margin-bottom: 10px;
+    color: #cccccc;
+}
+
+.social-icons a {
+    display: inline-block;
+    margin-right: 10px;
+    font-size: 18px;
+    color: #ffffff;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    color: #19a8ff;
+}
+
+
+.footer-bottom {
+    border-top: 1px solid #1f2b3a;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 14px;
+    color: #888;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
